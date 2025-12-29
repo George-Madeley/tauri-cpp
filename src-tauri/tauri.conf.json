@@ -4,10 +4,10 @@
   "version": "0.1.0",
   "identifier": "com.george.fullstack-app",
   "build": {
-    "beforeDevCommand": "npm run dev",
+    "beforeDevCommand": "yarn dev:web",
     "devUrl": "http://localhost:1420",
-    "beforeBuildCommand": "npm run build",
-    "frontendDist": "../dist"
+    "beforeBuildCommand": "yarn build:web",
+    "frontendDist": "../build/client"
   },
   "app": {
     "windows": [

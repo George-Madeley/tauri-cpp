@@ -5,7 +5,8 @@
   "type": "module",
   "scripts": {
     "build:web": "react-router build",
-    "dev": "react-router dev",
+    "dev:web": "react-router dev",
+    "dev:app": "./src-tauri/target/release/fullstack-app.exe",
     "preview": "vite preview",
     "tauri": "tauri",
     "gen:types": "react-router typegen"
