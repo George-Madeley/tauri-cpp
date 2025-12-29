@@ -1,0 +1,43 @@
+{
+  "name": "fullstack-app",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "build:web": "react-router build",
+    "dev": "react-router dev",
+    "preview": "vite preview",
+    "tauri": "tauri",
+    "gen:types": "react-router typegen"
+  },
+  "dependencies": {
+    "@emotion/cache": "^11.14.0",
+    "@emotion/react": "^11.14.0",
+    "@emotion/styled": "^11.14.1",
+    "@fontsource/roboto": "^5.2.9",
+    "@mui/icons-material": "^7.3.6",
+    "@mui/material": "^7.3.6",
+    "@mui/x-data-grid": "^8.23.0",
+    "@react-router/fs-routes": "^7.11.0",
+    "@react-router/node": "^7.11.0",
+    "@react-router/serve": "^7.11.0",
+    "@tauri-apps/api": "^2",
+    "@tauri-apps/plugin-opener": "^2",
+    "@toolpad/core": "^0.16.0",
+    "isbot": "^5",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0",
+    "react-router": "^7.11.0"
+  },
+  "devDependencies": {
+    "@react-router/dev": "^7.11.0",
+    "@tauri-apps/cli": "^2",
+    "@types/node": "^25.0.3",
+    "@types/react": "^19.1.8",
+    "@types/react-dom": "^19.1.6",
+    "@vitejs/plugin-react": "^4.6.0",
+    "typescript": "~5.8.3",
+    "vite": "^7.0.4",
+    "vite-tsconfig-paths": "^6.0.3"
+  }
+}
