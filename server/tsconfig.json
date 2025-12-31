@@ -1,0 +1,37 @@
+{
+  "compilerOptions": {
+    "forceConsistentCasingInFileNames": true,
+    "lib": ["ES2022"],
+    "module": "NodeNext",
+    "skipLibCheck": true,
+    "target": "ES2022",
+    "useDefineForClassFields": true,
+
+    /* Disable declaration files */
+    "declaration": false,
+    "declarationMap": false,
+    "emitDeclarationOnly": false,
+
+    /* Disable incremental / build-info */
+    "incremental": false,
+    "composite": false,
+
+    /* Bundler mode */
+    "allowSyntheticDefaultImports": true,
+    "esModuleInterop": true,
+    "isolatedModules": true,
+    "moduleResolution": "NodeNext",
+    "outDir": "./build",
+    "rootDir": ".",
+    "resolveJsonModule": true,
+    "types": ["node"],
+    "allowJs": true,
+
+    /* Linting */
+    "noFallthroughCasesInSwitch": true,
+    "noUnusedLocals": true,
+    "noUnusedParameters": true,
+    "strict": true
+  },
+  "include": ["src/**/*.ts", "src/gen/server/**/*"]
+}

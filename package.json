@@ -4,13 +4,28 @@
   "version": "0.1.0",
   "type": "module",
   "scripts": {
-    "build:web": "react-router build",
+    "bundle": "esbuild server/build/src/server.js --bundle --platform=node --target=node18 --format=cjs --outfile=server/build/fullstack-web.cjs",
+    "package": "pkg . -o server/build/fullstack-web && ts-node ./scripts/rename.ts ./server/build/fullstack-web",
+    "build:server": "cross-env RENDER_MODE=\"ssr\" react-router build",
+    "build:csr": "cross-env RENDER_MODE=\"csr\" react-router build",
+    "build:ssr": "yarn build:server && tsc -p ./server/tsconfig.json && yarn bundle && yarn package",
+    "build": "yarn build:csr && yarn build:ssr",
     "dev:web": "react-router dev",
     "dev:app": "./src-tauri/target/release/fullstack-app.exe",
     "preview": "vite preview",
+    "preview:server": "node ./build/server.js --web-files=./server/gen/client",
     "tauri": "tauri",
     "gen:types": "react-router typegen"
   },
+  "pkg": {
+    "assets": [
+      "server/src/gen/client/**/*"
+    ],
+    "targets": [
+      "node22-win"
+    ]
+  },
+  "bin": "./server/build/fullstack-web.cjs",
   "dependencies": {
     "@emotion/cache": "^11.14.0",
     "@emotion/react": "^11.14.0",
@@ -19,13 +34,23 @@
     "@mui/icons-material": "^7.3.6",
     "@mui/material": "^7.3.6",
     "@mui/x-data-grid": "^8.23.0",
+    "@react-router/express": "^7.11.0",
     "@react-router/fs-routes": "^7.11.0",
     "@react-router/node": "^7.11.0",
     "@react-router/serve": "^7.11.0",
     "@tauri-apps/api": "^2",
+    "@tauri-apps/plugin-cli": "~2",
+    "@tauri-apps/plugin-log": "^2.7.1",
     "@tauri-apps/plugin-opener": "^2",
+    "@tauri-apps/plugin-shell": "~2",
     "@toolpad/core": "^0.16.0",
+    "command-line-args": "^6.0.1",
+    "command-line-usage": "^7.0.3",
+    "compression": "^1.8.1",
+    "express": "^5.2.1",
+    "invariant": "^2.2.4",
     "isbot": "^5",
+    "morgan": "^1.10.1",
     "react": "^19.1.0",
     "react-dom": "^19.1.0",
     "react-router": "^7.11.0"
@@ -33,11 +58,22 @@
   "devDependencies": {
     "@react-router/dev": "^7.11.0",
     "@tauri-apps/cli": "^2",
+    "@types/command-line-args": "^5.2.3",
+    "@types/command-line-usage": "^5.0.4",
+    "@types/compression": "^1.8.1",
+    "@types/express": "^5.0.6",
+    "@types/morgan": "^1.9.10",
     "@types/node": "^25.0.3",
     "@types/react": "^19.1.8",
     "@types/react-dom": "^19.1.6",
     "@vitejs/plugin-react": "^4.6.0",
+    "@yao-pkg/pkg": "^6.11.0",
+    "cross-env": "^10.1.0",
+    "dotenv-cli": "^11.0.0",
+    "esbuild": "^0.27.2",
+    "ts-node": "^10.9.2",
     "typescript": "~5.8.3",
+    "unplugin-dts": "^1.0.0-beta.6",
     "vite": "^7.0.4",
     "vite-tsconfig-paths": "^6.0.3"
   }
