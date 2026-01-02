@@ -1,8 +1,4 @@
-#[link(name = "fullstack-api", kind = "static")]
-extern "C" {
-    // this is rustified prototype of the function from our C library
-    fn testcall(v: f32);
-}
+include!(concat!(env!("OUT_DIR"), "/bindings.rs"));
 
 #[tauri::command]
 pub fn rust_test_call(v: f32) {
