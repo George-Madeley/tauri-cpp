@@ -26,5 +26,9 @@ build
 dist
 dist-ssr
 
+# Environment
+/env
+keystore.properties
+
 # Generated
 .react-router

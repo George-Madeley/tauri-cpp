@@ -2,6 +2,4 @@
 
 #include <stdio.h>
 
-void testcall(float value) {
-  printf("Hello, world from C++! Value passed: %f\n", value);
-}
+float multiply_float(float value) { return value * 2; }

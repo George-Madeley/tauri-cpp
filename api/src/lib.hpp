@@ -1,1 +1,1 @@
-void testcall(float value);
+float multiply_float(float value);

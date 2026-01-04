@@ -9,13 +9,15 @@
     "dev:app": "./backend/target/release/fullstack-app.exe",
     "preview": "vite preview",
     "tauri": "tauri",
-    "gen:types": "react-router typegen"
+    "gen:types": "react-router typegen",
+    "gen:keystore": "keytool -genkey -v -keystore ./env/upload-keystore.jks -storetype JKS -keyalg RSA -keysize 2048 -validity 10000 -alias upload"
   },
   "dependencies": {
     "@emotion/cache": "^11.14.0",
     "@emotion/react": "^11.14.0",
     "@emotion/styled": "^11.14.1",
     "@fontsource/roboto": "^5.2.9",
+    "@hookform/resolvers": "^5.2.2",
     "@mui/icons-material": "^7.3.6",
     "@mui/material": "^7.3.6",
     "@mui/x-data-grid": "^8.23.0",
@@ -28,7 +30,9 @@
     "isbot": "^5",
     "react": "^19.1.0",
     "react-dom": "^19.1.0",
-    "react-router": "^7.11.0"
+    "react-hook-form": "^7.70.0",
+    "react-router": "^7.11.0",
+    "zod": "^4.3.5"
   },
   "devDependencies": {
     "@react-router/dev": "^7.11.0",
